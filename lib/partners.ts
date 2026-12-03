@@ -33,4 +33,15 @@ export const partners: Partner[] = [
     cardClassName: "bg-black",
     logoClassName: "h-8 w-auto",
   },
+  {
+    name: "SpecFive",
+    href: "https://specfive.com/",
+    // Official logo from the specfive.com header:
+    // https://cdn.shopify.com/s/files/1/0708/3360/2800/files/logogogog.png
+    logo: "/supporters/specfive.png",
+    logoWidth: 1215,
+    logoHeight: 451,
+    cardClassName: "bg-black",
+    logoClassName: "h-8 w-auto",
+  },
 ];
