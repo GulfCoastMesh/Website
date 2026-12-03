@@ -17,13 +17,6 @@ export const partners: Partner[] = [
     logoHeight: 40,
   },
   {
-    name: "Precision Marine Performance Engines",
-    href: "https://www.pmefi.com",
-    logo: "/supporters/pmefi.jpg",
-    logoWidth: 285,
-    logoHeight: 124,
-  },
-  {
     name: "GrumpyMesh",
     href: "https://www.grumpymesh.com/",
     // Official logo from https://www.grumpymesh.com/Media/grumpymesh-logo.png
