@@ -2,19 +2,10 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Boxes,
-  BookOpen,
-  CalendarCheck,
   CircuitBoard,
-  Compass,
-  Cpu,
   Map as MapIcon,
-  Router,
-  ShieldCheck,
   Smartphone,
-  Sparkles,
-  Wind,
-  Zap,
+  Users,
 } from "lucide-react";
 import { LiveMap } from "@/components/live-map";
 import { getMeshStats, fmt, type StateCode } from "@/lib/mesh-stats";
@@ -37,33 +28,34 @@ const regions: Region[] = [
 const steps = [
   {
     n: "01",
-    icon: CircuitBoard,
-    title: "Pick your hardware",
-    body: "New to LoRa? Start with our recommended devices so your first radio just works.",
+    icon: Users,
+    title: "Join the community",
+    body: "Say hello on our Discord or Facebook group, and optionally join us for the Monday voice meeting.",
     links: [
-      { label: "Recommended devices", href: "https://docs.gulfcoastmesh.org/devicerecs/", internal: false },
+      { label: "Discord", href: "https://discord.gulfcoastmesh.org", internal: false },
+      { label: "Facebook group", href: "https://www.facebook.com/groups/gulfcoastmesh", internal: false },
+      { label: "Meetings", href: "/meetings", internal: true },
     ],
   },
   {
     n: "02",
-    icon: Smartphone,
-    title: "Set up a daily-carry companion",
-    body: "Get a MeshCore companion on your belt or in your bag, paired with your phone, ready to message neighbors.",
+    icon: CircuitBoard,
+    title: "Pick your hardware",
+    body: "View our docs of recommended devices. It's recommended to start with a companion and a repeater for your home.",
     links: [
-      { label: "Setup wizard", href: "/setup", internal: true },
       { label: "Companion setup guide", href: "https://docs.gulfcoastmesh.org/setting-up-meshcore-companion/", internal: false },
-      { label: "Frequency settings", href: "https://docs.gulfcoastmesh.org/freq-settings/", internal: false },
+      { label: "Repeater setup", href: "https://docs.gulfcoastmesh.org/meshcore-repeater-setup/", internal: false },
     ],
   },
   {
     n: "03",
-    icon: Router,
-    title: "Stand up a repeater",
-    body: "Have a place with sky? Run a repeater and extend the network. We’ll help you plan, build, and tune it.",
+    icon: Smartphone,
+    title: "Set up your hardware and get your repeater mounted",
+    body: "Follow our docs, or ask in our Discord or Facebook group, to get your companion and repeater firmware updated and your settings configured. Then you'll be on the mesh!",
     links: [
       { label: "Setup wizard", href: "/setup", internal: true },
-      { label: "Repeater setup", href: "https://docs.gulfcoastmesh.org/meshcore-repeater-setup/", internal: false },
-      { label: "Estimate coverage", href: "https://docs.gulfcoastmesh.org/estimate-coverage-with-meshmapper/", internal: false },
+      { label: "Companion setup guide", href: "https://docs.gulfcoastmesh.org/setting-up-meshcore-companion/", internal: false },
+      { label: "Frequency settings", href: "https://docs.gulfcoastmesh.org/freq-settings/", internal: false },
     ],
   },
 ];
@@ -73,32 +65,16 @@ export default async function HomePage() {
 
   const stats = mesh.ok
     ? [
-        {
-          value: fmt(mesh.totalMapped),
-          label: "mapped nodes",
-          caption: `${fmt(mesh.totalSeen)} ever seen`,
-        },
-        {
-          value: fmt(mesh.repeaters),
-          label: "repeaters",
-          caption: `${fmt(mesh.rooms)} room servers on the backbone`,
-        },
-        {
-          value: fmt(mesh.activeLast24h),
-          label: "active in 24h",
-          caption: `${fmt(mesh.onlineNow)} online right now`,
-        },
-        {
-          value: fmt(mesh.historyEdges),
-          label: "links observed",
-          caption: "across the rolling window",
-        },
+        { value: fmt(mesh.totalMapped), label: "mapped nodes" },
+        { value: fmt(mesh.repeaters), label: "repeaters" },
+        { value: fmt(mesh.activeLast24h), label: "active in 24h" },
+        { value: fmt(mesh.receivedTotal), label: "packets in 24 hours" },
       ]
     : [
-        { value: "5", label: "Gulf states", caption: "TX · LA · MS · AL · FL" },
-        { value: "1,600 mi", label: "of coastline", caption: "Brownsville → Apalachicola" },
-        { value: "32", label: "max mesh hops", caption: "via Meshcore pathing" },
-        { value: "100%", label: "open source", caption: "Hardware + firmware + docs" },
+        { value: "5", label: "Gulf states" },
+        { value: "1,600 mi", label: "of coastline" },
+        { value: "32", label: "max mesh hops" },
+        { value: "100%", label: "open source" },
       ];
 
   return (
@@ -108,17 +84,7 @@ export default async function HomePage() {
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* LEFT copy */}
           <div className="lg:col-span-5 lg:pt-6">
-            <span className="eyebrow">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gulf-400 opacity-50" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-gulf-500" />
-              </span>
-              {mesh.ok ? `${fmt(mesh.totalMapped)} nodes live` : "Live on the bayou"}
-              <span className="mx-1.5 text-ink-400">·</span>
-              expanding the Gulf
-            </span>
-
-            <h1 className="mt-6 font-display text-display-xl font-semibold tracking-tight text-balance text-ink-900 dark:text-white">
+            <h1 className="font-display text-display-xl font-semibold tracking-tight text-balance text-ink-900 dark:text-white">
               Comms that hold
               <br />
               when the <span className="gradient-text">coast does not</span>.
@@ -164,16 +130,6 @@ export default async function HomePage() {
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
               </a>
             </div>
-
-            <p className="mt-5 inline-flex items-center gap-2 text-xs text-ink-600 dark:text-ink-300">
-              <CalendarCheck className="h-3.5 w-3.5 text-gulf-600 dark:text-gulf-300" />
-              <span>
-                <span className="font-semibold text-ink-900 dark:text-white">Weekly Monday voice net</span> on Discord.
-                Everyone welcome.
-              </span>
-            </p>
-
-
           </div>
 
           {/* RIGHT live map (now wider + taller) */}
@@ -183,12 +139,7 @@ export default async function HomePage() {
                 src="https://explorer.gulfcoastmesh.org/embed-light"
                 srcDark="https://explorer.gulfcoastmesh.org/embed-dark"
                 title="Gulf Coast Mesh Explorer (live)"
-                label="Gulf Coast Explorer"
-                sub={
-                  mesh.ok
-                    ? `MeshCore · ${fmt(mesh.totalMapped)} nodes · ${fmt(mesh.activeLast24h)} active 24h`
-                    : "MeshCore · live packets & nodes"
-                }
+                showOpenLink={false}
                 aspect="aspect-[5/4] sm:aspect-[4/3] lg:aspect-[5/4] xl:aspect-[6/5]"
                 className="lg:min-h-[560px]"
               />
@@ -210,93 +161,53 @@ export default async function HomePage() {
                   {s.value}
                 </p>
                 <p className="mt-1 text-sm font-medium text-ink-700 dark:text-ink-100">{s.label}</p>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-500 sm:tracking-[0.18em] dark:text-ink-400">
-                  {s.caption}
-                </p>
               </div>
             ))}
           </div>
-          {mesh.ok ? (
-            <p className="border-t border-ink-200/60 px-5 py-2 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-ink-500 sm:tracking-[0.22em] dark:border-white/10 dark:text-ink-400">
-              live snapshot · auto-refreshes every 5 min ·{" "}
-              <Link
-                href="/meshmap"
-                className="text-gulf-700 hover:underline dark:text-gulf-300"
-              >
-                open live maps
-              </Link>
-            </p>
-          ) : null}
         </div>
       </section>
 
       {/* NETWORK / FEATURES BENTO */}
       <section id="network" className="container py-20 sm:py-28">
         <div className="max-w-2xl">
-          <span className="eyebrow">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden />
-            The network
-          </span>
-          <h2 className="mt-4 font-display text-display-lg font-semibold tracking-tight text-ink-900 dark:text-white">
-            Rooftops, towers, and front porches, all on the same mesh.
+          <h2 className="font-display text-display-lg font-semibold tracking-tight text-ink-900 dark:text-white">
+            Backyard, Rooftops, Towers, all helping power a community built and operated messaging layer.
           </h2>
         </div>
 
         <div className="mt-12 grid gap-4 md:grid-cols-12 md:grid-rows-[auto_auto]">
           {/* Big feature: maps */}
-          <div className="tile tile-accent md:col-span-7 md:row-span-2 md:p-9">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gulf-500/15 text-gulf-700 dark:text-gulf-300">
-              <MapIcon className="h-5 w-5" aria-hidden />
-            </span>
-            <h3 className="mt-5 font-display text-2xl font-semibold text-ink-900 dark:text-white">
-              Live maps you can actually read
+          <div className="tile tile-accent flex flex-col justify-center md:col-span-7 md:row-span-2 md:p-9">
+            <h3 className="font-display text-2xl font-semibold text-ink-900 dark:text-white">
+              What we do
             </h3>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-              Watch Meshcore and Meshtastic activity ripple across the coast in real time. See who heard whom, which
-              repeaters are hot, and where the next install would matter most.
+            <p className="mt-4 text-lg leading-relaxed text-ink-600 sm:text-xl sm:leading-relaxed dark:text-ink-300">
+              The Gulf Coast Mesh helps build the community and help maintain the Gulf Coast Area&apos;s Meshcore
+              Network. We hold weekly meetings every Monday to encourage discussion, improvements, and working together
+              to build
+              a strong messaging system for the entire Gulf Coast.
             </p>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              <Link
-                href="/meshmap"
-                className="surface group flex items-center justify-between rounded-2xl px-4 py-3 transition hover:-translate-y-0.5"
-              >
-                <span className="text-sm font-semibold text-ink-900 dark:text-white">Open Analyzer</span>
-                <ArrowUpRight className="h-4 w-4 text-gulf-700 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-gulf-300" aria-hidden />
-              </Link>
-              <Link
-                href="/meshmap"
-                className="surface group flex items-center justify-between rounded-2xl px-4 py-3 transition hover:-translate-y-0.5"
-              >
-                <span className="text-sm font-semibold text-ink-900 dark:text-white">Open Meshview</span>
-                <ArrowUpRight className="h-4 w-4 text-gulf-700 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-gulf-300" aria-hidden />
-              </Link>
-            </div>
           </div>
 
           {/* Resilience */}
           <div className="tile md:col-span-5">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-sand-400/15 text-sand-700 dark:text-sand-300">
-              <Wind className="h-5 w-5" aria-hidden />
-            </span>
-            <h3 className="mt-5 font-display text-lg font-semibold text-ink-900 dark:text-white">
+            <h3 className="font-display text-lg font-semibold text-ink-900 dark:text-white">
               Built for hurricane season
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-              When the cell network drops and the internet goes with it, the mesh keeps moving on solar, battery, or
-              a USB pack, backed by our repeaters on tall sites.
+            <p className="mt-3 text-base leading-relaxed text-ink-600 dark:text-ink-300">
+              Meshcore operates without any internet, cellular, or satellite uplinks, with most repeaters operating
+              completely independently. The mesh will continue to work during natural disasters or the loss of all
+              major networking and power providers.
             </p>
           </div>
 
           {/* Open */}
           <div className="tile md:col-span-5">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-ink-700/10 text-ink-700 dark:text-ink-200">
-              <Zap className="h-5 w-5" aria-hidden />
-            </span>
-            <h3 className="mt-5 font-display text-lg font-semibold text-ink-900 dark:text-white">
+            <h3 className="font-display text-lg font-semibold text-ink-900 dark:text-white">
               Open and tinkerable
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-              Open firmware, open docs, open neighbors. Hack the stack, file a PR, or just show up and ask questions.
+            <p className="mt-3 text-base leading-relaxed text-ink-600 dark:text-ink-300">
+              Meshcore is completely open source, ensuring your privacy and encouraging innovation and the next generation of makers.
             </p>
           </div>
         </div>
@@ -305,12 +216,8 @@ export default async function HomePage() {
       {/* HOW IT WORKS */}
       <section className="container py-20 sm:py-28">
         <div className="max-w-2xl">
-          <span className="eyebrow">
-            <BookOpen className="h-3.5 w-3.5" aria-hidden />
-            How it works
-          </span>
-          <h2 className="mt-4 font-display text-display-lg font-semibold tracking-tight text-ink-900 dark:text-white">
-            From box-fresh radio to the coast-wide net in three steps.
+          <h2 className="font-display text-display-lg font-semibold tracking-tight text-ink-900 dark:text-white">
+            How to get started
           </h2>
         </div>
 
@@ -371,19 +278,11 @@ export default async function HomePage() {
         <div className="surface relative overflow-hidden p-8 sm:p-12">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
             <div>
-              <span className="eyebrow">
-                <Compass className="h-3.5 w-3.5" aria-hidden />
-                Regions
-              </span>
-              <h2 className="mt-4 font-display text-display-lg font-semibold tracking-tight text-ink-900 dark:text-white">
+              <h2 className="font-display text-display-lg font-semibold tracking-tight text-ink-900 dark:text-white">
                 Anchored in Louisiana,
                 <br />
                 growing the whole Gulf.
               </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-                Today the live network is concentrated across Louisiana. The mission is bigger: neighbors helping
-                neighbors from Corpus Christi to Panama City. If you’re elsewhere on the Gulf, come build with us.
-              </p>
             </div>
             <ul className="grid gap-3 sm:grid-cols-2">
               {regions.map((r) => {
@@ -435,17 +334,5 @@ export default async function HomePage() {
         </div>
       </section>
     </>
-  );
-}
-
-function Pill({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>; children: React.ReactNode }) {
-  return (
-    <span
-      className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium text-ink-700 dark:text-ink-100"
-      style={{ borderColor: "rgb(var(--line) / 0.7)" }}
-    >
-      <Icon className="h-3.5 w-3.5 text-gulf-600 dark:text-gulf-300" />
-      {children}
-    </span>
   );
 }

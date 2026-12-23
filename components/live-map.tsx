@@ -15,8 +15,9 @@ type LiveMapProps = {
   srcDark?: string;
   /** Accessibility title for the iframe. */
   title: string;
-  /** Short label shown in the card header. */
-  label: string;
+  /** Short label shown in the card header. When omitted (and no `sub`), the
+   *  entire header is skipped. */
+  label?: string;
   /** Optional subtitle shown next to the label. */
   sub?: string;
   /** Tailwind aspect-ratio classes for the frame, e.g. "aspect-[4/3] lg:aspect-[16/11]". */
@@ -59,46 +60,47 @@ export function LiveMap({
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
+  const hasHeader = Boolean(label) || Boolean(sub) || showOpenLink;
+
   return (
     <div className={"surface relative overflow-hidden p-3 sm:p-4 " + className}>
       {/* Header */}
-      <div className="relative flex items-center justify-between gap-3 px-1 pb-3 pt-1">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-gulf-500/15 text-gulf-700 dark:text-gulf-300">
-            <Compass className="h-4 w-4" aria-hidden />
-          </span>
-          <div className="min-w-0">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700 sm:tracking-[0.18em] dark:text-ink-100">
-              {label}
-            </p>
-            {sub ? (
-              <p className="text-[11px] leading-snug text-ink-500 dark:text-ink-400">{sub}</p>
+      {hasHeader ? (
+        <div className="relative flex items-center justify-between gap-3 px-1 pb-3 pt-1">
+          <div className="flex min-w-0 items-center gap-2">
+            {label ? (
+              <>
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-gulf-500/15 text-gulf-700 dark:text-gulf-300">
+                  <Compass className="h-4 w-4" aria-hidden />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700 sm:tracking-[0.18em] dark:text-ink-100">
+                    {label}
+                  </p>
+                  {sub ? (
+                    <p className="text-[11px] leading-snug text-ink-500 dark:text-ink-400">{sub}</p>
+                  ) : null}
+                </div>
+              </>
+            ) : null}
+          </div>
+          <div className="flex items-center gap-2">
+            {showOpenLink ? (
+              <a
+                href={resolvedSrc}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold text-ink-700 transition hover:border-gulf-400/50 hover:text-ink-900 dark:border-white/10 dark:text-ink-100 dark:hover:text-white"
+                style={{ borderColor: "rgb(var(--line) / 0.7)" }}
+                aria-label={`Open ${label ?? "map"} in a new tab`}
+              >
+                Open
+                <ArrowUpRight className="h-3 w-3 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+              </a>
             ) : null}
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-gulf-500/30 bg-gulf-500/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-gulf-700 dark:text-gulf-200">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gulf-500 opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gulf-500" />
-            </span>
-            LIVE
-          </span>
-          {showOpenLink ? (
-            <a
-              href={resolvedSrc}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold text-ink-700 transition hover:border-gulf-400/50 hover:text-ink-900 dark:border-white/10 dark:text-ink-100 dark:hover:text-white"
-              style={{ borderColor: "rgb(var(--line) / 0.7)" }}
-              aria-label={`Open ${label} in a new tab`}
-            >
-              Open
-              <ArrowUpRight className="h-3 w-3 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-            </a>
-          ) : null}
-        </div>
-      </div>
+      ) : null}
 
       {/* Frame */}
       <div className={"relative w-full overflow-hidden rounded-xl border bg-ink-950/40 " + aspect}

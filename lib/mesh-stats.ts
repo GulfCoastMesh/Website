@@ -46,7 +46,7 @@ type ApiStatsResponse = {
   seen_devices?: number;
   history_edge_count?: number;
   route_count?: number;
-  stats?: { last_rx_ts?: number };
+  stats?: { last_rx_ts?: number; received_total?: number };
 };
 
 export type MeshStats = {
@@ -62,6 +62,7 @@ export type MeshStats = {
   activeLast24h: number;
   onlineNow: number;
   historyEdges: number;
+  receivedTotal: number;
 
   byState: Record<StateCode | "other", number>;
 };
@@ -78,6 +79,7 @@ const FALLBACK: MeshStats = {
   activeLast24h: 0,
   onlineNow: 0,
   historyEdges: 0,
+  receivedTotal: 0,
   byState: { TX: 0, LA: 0, MS: 0, AL: 0, FL: 0, other: 0 },
 };
 
@@ -125,6 +127,7 @@ export async function getMeshStats(): Promise<MeshStats> {
       activeLast24h,
       onlineNow,
       historyEdges: statsJson.history_edge_count ?? 0,
+      receivedTotal: statsJson.stats?.received_total ?? 0,
       byState,
     };
   } catch {
