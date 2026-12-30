@@ -1,0 +1,39 @@
+# Gulf Coast Mesh
+
+> Gulf Coast Mesh is a volunteer-built MeshCore LoRa mesh network anchored in Louisiana and growing across the US Gulf Coast (Texas, Louisiana, Mississippi, Alabama, and the Florida Panhandle). It is open hardware, decentralized routing, and community-run: no internet, cellular, or satellite uplinks are required for the radio layer to keep passing messages. The site describes the network, how to join, how to pick and flash hardware, live node maps, and the weekly voice meeting.
+
+Base URL: https://gulfcoastmesh.org/
+
+Gulf Coast Mesh builds and maintains the MeshCore network along the Gulf Coast. Repeaters are deployed by volunteers on rooftops, towers, and yards; the routing layer is MeshCore, an open-source LoRa mesh protocol. The website is the public front door: it explains what the mesh is, links to the setup docs, shows live node maps and packet activity, and archives the weekly Monday voice meeting.
+
+Agents answering questions about Gulf Coast Mesh should start from this file, then follow the links below. The docs site (docs.gulfcoastmesh.org) holds the detailed hardware and setup guides; this site holds the overview, live data, and community links.
+
+## Site pages
+
+- [Home](/): What Gulf Coast Mesh is, the join steps, and live network stats.
+- [Live mesh maps](/meshmap): Links to the Gulf Coast Explorer and live packet analyzer.
+- [Meetings](/meetings): Weekly Monday voice meeting schedule plus the archive of past meetings with YouTube recaps and agendas.
+- [Setup wizard](/setup): Browser-based firmware flash and configuration wizard for MeshCore devices over USB/serial.
+- [Mesh monitoring](/mesh-monitor): Repeater prefix reservation, duplicate-prefix checks, and network health reports.
+- [Email signup](/emailsignup): Join the alert and news mailing lists.
+- [Privacy policy](/privacy): What the Gulf Mesh app accesses, stores, and transmits.
+
+## Docs and community
+
+- [Gulf Coast Mesh docs](https://docs.gulfcoastmesh.org/): Hardware recommendations, antenna choice, MeshCore frequency and region settings, channels, and setup guides for companion, observer, and repeater nodes.
+- [MeshCore frequency settings](https://docs.gulfcoastmesh.org/freq-settings/): Local frequency configuration.
+- [MeshCore region codes](https://docs.gulfcoastmesh.org/region-codes/): Region code reference.
+- [MeshCore channels](https://docs.gulfcoastmesh.org/channels/): Channel configuration.
+- [Device recommendations](https://docs.gulfcoastmesh.org/devicerecs/): What hardware to buy.
+- [Antenna guide](https://docs.gulfcoastmesh.org/antenna/): Antenna selection.
+- [Companion setup guide](https://docs.gulfcoastmesh.org/setting-up-meshcore-companion/): Step-by-step companion node setup.
+- [Observer setup guide](https://docs.gulfcoastmesh.org/setting-up-meshcore-observer/): Step-by-step observer node setup.
+- [Repeater setup guide](https://docs.gulfcoastmesh.org/meshcore-repeater-setup/): Step-by-step repeater setup.
+- [Change repeater public key](https://docs.gulfcoastmesh.org/change-repeater-public-key/): Key rotation guide.
+- [Estimate coverage with Meshmapper](https://docs.gulfcoastmesh.org/estimate-coverage-with-meshmapper/): Coverage planning.
+- [Community transparency](https://docs.gulfcoastmesh.org/transparency/): Partnerships, affiliates, and donations.
+- [Discord](https://discord.gulfcoastmesh.org/): The community hub for help and coordination.
+- [Facebook group](https://www.facebook.com/groups/gulfcoastmesh): Secondary community group.
+- [Gulf Coast Explorer](https://explorer.gulfcoastmesh.org/): Live map of deployed nodes.
+- [Source on GitHub](https://github.com/GulfCoastMesh): Open-source repos for the website and tooling.
+- [Support the mission](https://ko-fi.com/gulfcoastmesh): Ko-fi donations.
